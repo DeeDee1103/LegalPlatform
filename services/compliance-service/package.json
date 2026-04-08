@@ -1,0 +1,7 @@
+{
+  "name": "@legal-platform/compliance-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Microservice scaffold for compliance, investigations, and reporting"
+}

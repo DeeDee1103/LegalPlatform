@@ -1,0 +1,7 @@
+{
+  "name": "@legal-platform/env",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Environment-aware runtime configuration helpers for service scaffolds"
+}

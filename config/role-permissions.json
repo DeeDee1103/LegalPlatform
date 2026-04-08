@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "description": "Phase 2A role and scope scaffold for package-aware authorization, tenant controls, and legal-domain expansion",
+  "roles": {
+    "guest": {
+      "allowedModules": ["shell"],
+      "scopes": ["shell.read"]
+    },
+    "user": {
+      "allowedModules": ["shell", "matter-management", "intake", "document-management", "collaboration", "contracts"],
+      "scopes": [
+        "shell.read",
+        "dashboard.read",
+        "gateway.health.read",
+        "pricing.read",
+        "packages.read"
+      ]
+    },
+    "admin": {
+      "allowedModules": [
+        "shell",
+        "admin",
+        "matter-management",
+        "intake",
+        "legal-hold",
+        "contracts",
+        "compliance",
+        "investigations",
+        "document-management",
+        "case-litigation",
+        "spend-billing",
+        "collaboration",
+        "privacy",
+        "records-retention",
+        "reporting",
+        "ediscovery"
+      ],
+      "scopes": [
+        "shell.read",
+        "dashboard.read",
+        "admin.read",
+        "registry.read",
+        "audit.read",
+        "gateway.health.read",
+        "session.manage",
+        "pricing.read",
+        "pricing.manage",
+        "packages.read",
+        "packages.manage",
+        "tenant.manage",
+        "matter.write",
+        "contracts.review",
+        "legal-hold.manage",
+        "compliance.review",
+        "privacy.manage",
+        "investigations.manage",
+        "records.manage",
+        "billing.review",
+        "collaboration.manage",
+        "reporting.read"
+      ]
+    }
+  }
+}

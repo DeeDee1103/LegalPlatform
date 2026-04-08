@@ -1,0 +1,7 @@
+{
+  "name": "@legal-platform/config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Configuration helpers for the legal platform foundation"
+}

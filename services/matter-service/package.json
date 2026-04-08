@@ -1,0 +1,7 @@
+{
+  "name": "@legal-platform/matter-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Microservice scaffold for matter management, intake, and legal hold"
+}

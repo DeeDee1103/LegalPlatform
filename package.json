@@ -1,0 +1,39 @@
+{
+  "name": "legal-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WAT-based enterprise legal platform monorepo with Phase 2A SaaS packaging and legal-domain scaffolding",
+  "engines": {
+    "node": ">=20.10.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "lint": "node tools/lint-repo.mjs",
+    "typecheck": "node node_modules/typescript/bin/tsc --project tsconfig.json --noEmit",
+    "test": "node tools/run-placeholder-tests.mjs",
+    "test:services": "node tools/run-service-tests.mjs",
+    "test:web": "cd apps/web && node node_modules/vitest/vitest.mjs run",
+    "test:web:e2e": "node tools/run-web-e2e-tests.mjs",
+    "typecheck:web": "cd apps/web && node node_modules/typescript/bin/tsc --noEmit",
+    "validate:registry": "node tools/validate-feature-flags.mjs",
+    "validate:docs": "node tools/validate-docs-links.mjs",
+    "validate:docs:automation": "node tools/validate-docs-automation.mjs",
+    "validate:ci-workflow": "node tools/validate-ci-workflow.mjs",
+    "validate:shell-e2e": "node tools/validate-shell-e2e.mjs",
+    "validate:routes": "node tools/check-route-visibility.mjs",
+    "validate:services": "node tools/validate-service-scaffolds.mjs",
+    "validate:gateway": "node tools/validate-gateway-scaffold.mjs",
+    "validate:orchestration": "node tools/validate-orchestration.mjs",
+    "validate:mcp": "node tools/validate-mcp-scaffold.mjs",
+    "validate:auth": "node tools/validate-auth-baseline.mjs",
+    "validate:security": "node tools/validate-security-baseline.mjs",
+    "validate:phase2": "node tools/validate-phase2-scaffolding.mjs",
+    "docs:index": "node tools/generate-docs-index.mjs",
+    "ci": "node tools/run-quality-gates.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.1",
+    "typescript": "^5.8.3"
+  }
+}

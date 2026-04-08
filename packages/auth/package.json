@@ -1,0 +1,7 @@
+{
+  "name": "@legal-platform/auth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Authentication and authorization baseline helpers for session tokens, scopes, and revocation"
+}

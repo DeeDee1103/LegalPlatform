@@ -1,0 +1,60 @@
+name: section-l-quality-gates
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-gates-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gates:
+    name: quality-gates (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+
+    env:
+      CI: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install root dependencies
+        run: npm install --no-package-lock --no-audit --no-fund
+
+      - name: Install web app dependencies
+        working-directory: apps/web
+        run: npm install --no-package-lock --no-audit --no-fund
+
+      - name: Run Phase 1 Section L quality gates
+        run: npm run ci
+
+      - name: Upload quality-gate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-gates-${{ matrix.os }}
+          retention-days: 7
+          path: |
+            .tmp/service-test-report.json
+            docs/README.md

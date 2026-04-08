@@ -1,0 +1,7 @@
+{
+  "name": "@legal-platform/orchestration-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bounded AI orchestration and MCP registry scaffold for the legal platform"
+}

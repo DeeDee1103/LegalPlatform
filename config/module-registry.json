@@ -1,0 +1,422 @@
+{
+  "version": 3,
+  "description": "Phase 2A-2B authoritative module registry for legal domains, SaaS packaging, active intake/matter workspaces, and configuration-driven visibility enforcement",
+  "modules": [
+    {
+      "id": "shell",
+      "displayName": "Platform Shell",
+      "description": "Core landing experience, navigation, shared workbench, and premium shell scaffolding for legal operations teams.",
+      "enabled": true,
+      "defaultRoute": "/",
+      "visibility": {
+        "navigation": true,
+        "routes": true,
+        "dashboard": true,
+        "api": false
+      },
+      "roles": ["guest", "user", "admin"],
+      "featureFlags": {
+        "lifecycle": "foundation",
+        "allowEnvironmentOverride": false,
+        "requiresAudit": false,
+        "requiresAiReview": false,
+        "requiresMcp": false
+      },
+      "domainGroup": "platform",
+      "riskTier": "core",
+      "minimumTier": "starter",
+      "packageAvailability": ["starter", "professional", "enterprise"],
+      "aiCapabilities": []
+    },
+    {
+      "id": "admin",
+      "displayName": "Administration",
+      "description": "Configuration, package, entitlement, and operating-model controls for platform administrators.",
+      "enabled": true,
+      "defaultRoute": "/admin",
+      "visibility": {
+        "navigation": true,
+        "routes": true,
+        "dashboard": true,
+        "api": true
+      },
+      "roles": ["admin"],
+      "featureFlags": {
+        "lifecycle": "foundation",
+        "allowEnvironmentOverride": false,
+        "requiresAudit": true,
+        "requiresAiReview": false,
+        "requiresMcp": false
+      },
+      "domainGroup": "platform",
+      "riskTier": "privileged",
+      "minimumTier": "starter",
+      "packageAvailability": ["starter", "professional", "enterprise"],
+      "aiCapabilities": ["recommendation"]
+    },
+    {
+      "id": "matter-management",
+      "displayName": "Matter Management",
+      "description": "Matter workspaces, statuses, owners, lifecycle tracking, and Phase 2B seeded workspace visibility for legal teams.",
+      "enabled": true,
+      "defaultRoute": "/matter-management",
+      "visibility": {
+        "navigation": true,
+        "routes": true,
+        "dashboard": true,
+        "api": false
+      },
+      "roles": ["user", "admin"],
+      "featureFlags": {
+        "lifecycle": "pilot",
+        "allowEnvironmentOverride": true,
+        "requiresAudit": true,
+        "requiresAiReview": false,
+        "requiresMcp": false
+      },
+      "domainGroup": "intake-matter",
+      "riskTier": "sensitive",
+      "minimumTier": "starter",
+      "packageAvailability": ["starter", "professional", "enterprise"],
+      "aiCapabilities": ["classification", "prioritization", "summarization"]
+    },
+    {
+      "id": "intake",
+      "displayName": "Intake",
+      "description": "Request intake workflows, triage, intake routing, and initial matter capture with a Phase 2B seeded queue.",
+      "enabled": true,
+      "defaultRoute": "/intake",
+      "visibility": {
+        "navigation": true,
+        "routes": true,
+        "dashboard": true,
+        "api": false
+      },
+      "roles": ["user", "admin"],
+      "featureFlags": {
+        "lifecycle": "pilot",
+        "allowEnvironmentOverride": true,
+        "requiresAudit": true,
+        "requiresAiReview": false,
+        "requiresMcp": false
+      },
+      "domainGroup": "intake-matter",
+      "riskTier": "core",
+      "minimumTier": "starter",
+      "packageAvailability": ["starter", "professional", "enterprise"],
+      "aiCapabilities": ["classification", "prioritization", "summarization"]
+    },
+    {
+      "id": "legal-hold",
+      "displayName": "Legal Hold",
+      "description": "Legal hold issuance, notice acknowledgement, preservation tracking, and custodian orchestration.",
+      "enabled": false,
+      "defaultRoute": "/legal-hold",
+      "visibility": {
+        "navigation": true,
+        "routes": true,
+        "dashboard": true,
+        "api": false
+      },
+      "roles": ["user", "admin"],
+      "featureFlags": {
+        "lifecycle": "scaffolded",
+        "allowEnvironmentOverride": true,
+        "requiresAudit": true,
+        "requiresAiReview": true,
+        "requiresMcp": false
+      },
+      "domainGroup": "legal-hold",
+      "riskTier": "privileged",
+      "minimumTier": "professional",
+      "packageAvailability": ["professional", "enterprise"],
+      "aiCapabilities": ["summarization", "recommendation"]
+    },
+    {
+      "id": "contracts",
+      "displayName": "Contracts",
+      "description": "Contract intake, clause review, playbook guidance, approval routing, and obligation tracking.",
+      "enabled": false,
+      "defaultRoute": "/contracts",
+      "visibility": {
+        "navigation": true,
+        "routes": true,
+        "dashboard": true,
+        "api": false
+      },
+      "roles": ["user", "admin"],
+      "featureFlags": {
+        "lifecycle": "scaffolded",
+        "allowEnvironmentOverride": true,
+        "requiresAudit": true,
+        "requiresAiReview": true,
+        "requiresMcp": false
+      },
+      "domainGroup": "contracts",
+      "riskTier": "sensitive",
+      "minimumTier": "professional",
+      "packageAvailability": ["professional", "enterprise"],
+      "aiCapabilities": ["clause-analysis", "risk-scoring", "summarization", "recommendation"]
+    },
+    {
+      "id": "compliance",
+      "displayName": "Compliance",
+      "description": "Compliance controls, attestations, investigations linkage, and policy monitoring summaries.",
+      "enabled": false,
+      "defaultRoute": "/compliance",
+      "visibility": {
+        "navigation": true,
+        "routes": true,
+        "dashboard": true,
+        "api": false
+      },
+      "roles": ["user", "admin"],
+      "featureFlags": {
+        "lifecycle": "scaffolded",
+        "allowEnvironmentOverride": true,
+        "requiresAudit": true,
+        "requiresAiReview": true,
+        "requiresMcp": false
+      },
+      "domainGroup": "compliance",
+      "riskTier": "sensitive",
+      "minimumTier": "professional",
+      "packageAvailability": ["professional", "enterprise"],
+      "aiCapabilities": ["risk-scoring", "recommendation", "summarization"]
+    },
+    {
+      "id": "investigations",
+      "displayName": "Investigations",
+      "description": "Privileged investigations, evidence review, case timelines, and escalations for authorized teams.",
+      "enabled": false,
+      "defaultRoute": "/investigations",
+      "visibility": {
+        "navigation": true,
+        "routes": true,
+        "dashboard": true,
+        "api": false
+      },
+      "roles": ["admin"],
+      "featureFlags": {
+        "lifecycle": "scaffolded",
+        "allowEnvironmentOverride": true,
+        "requiresAudit": true,
+        "requiresAiReview": false,
+        "requiresMcp": false
+      },
+      "domainGroup": "investigations",
+      "riskTier": "privileged",
+      "minimumTier": "enterprise",
+      "packageAvailability": ["enterprise"],
+      "aiCapabilities": ["semantic-search", "summarization", "recommendation"]
+    },
+    {
+      "id": "document-management",
+      "displayName": "Document Management",
+      "description": "Secure document storage, classification, retrieval, and knowledge-aware work product organization.",
+      "enabled": false,
+      "defaultRoute": "/document-management",
+      "visibility": {
+        "navigation": true,
+        "routes": true,
+        "dashboard": true,
+        "api": false
+      },
+      "roles": ["user", "admin"],
+      "featureFlags": {
+        "lifecycle": "scaffolded",
+        "allowEnvironmentOverride": true,
+        "requiresAudit": true,
+        "requiresAiReview": false,
+        "requiresMcp": true
+      },
+      "domainGroup": "documents-knowledge",
+      "riskTier": "sensitive",
+      "minimumTier": "starter",
+      "packageAvailability": ["starter", "professional", "enterprise"],
+      "aiCapabilities": ["classification", "semantic-search", "duplicate-detection"]
+    },
+    {
+      "id": "case-litigation",
+      "displayName": "Case & Litigation",
+      "description": "Case strategy, pleadings support, deadlines, and outside counsel coordination scaffolding.",
+      "enabled": false,
+      "defaultRoute": "/case-litigation",
+      "visibility": {
+        "navigation": true,
+        "routes": true,
+        "dashboard": true,
+        "api": false
+      },
+      "roles": ["admin"],
+      "featureFlags": {
+        "lifecycle": "scaffolded",
+        "allowEnvironmentOverride": true,
+        "requiresAudit": true,
+        "requiresAiReview": true,
+        "requiresMcp": false
+      },
+      "domainGroup": "case-litigation",
+      "riskTier": "privileged",
+      "minimumTier": "enterprise",
+      "packageAvailability": ["enterprise"],
+      "aiCapabilities": ["semantic-search", "summarization", "recommendation"]
+    },
+    {
+      "id": "spend-billing",
+      "displayName": "Spend & Billing",
+      "description": "Outside counsel spend tracking, budget guardrails, and matter-linked billing oversight.",
+      "enabled": false,
+      "defaultRoute": "/spend-billing",
+      "visibility": {
+        "navigation": true,
+        "routes": true,
+        "dashboard": true,
+        "api": false
+      },
+      "roles": ["admin"],
+      "featureFlags": {
+        "lifecycle": "scaffolded",
+        "allowEnvironmentOverride": true,
+        "requiresAudit": true,
+        "requiresAiReview": false,
+        "requiresMcp": false
+      },
+      "domainGroup": "spend-billing",
+      "riskTier": "sensitive",
+      "minimumTier": "professional",
+      "packageAvailability": ["professional", "enterprise"],
+      "aiCapabilities": ["recommendation", "summarization"]
+    },
+    {
+      "id": "collaboration",
+      "displayName": "Collaboration",
+      "description": "Shared workspaces, request handoffs, matter discussions, and guided team collaboration.",
+      "enabled": false,
+      "defaultRoute": "/collaboration",
+      "visibility": {
+        "navigation": true,
+        "routes": true,
+        "dashboard": true,
+        "api": false
+      },
+      "roles": ["user", "admin"],
+      "featureFlags": {
+        "lifecycle": "scaffolded",
+        "allowEnvironmentOverride": true,
+        "requiresAudit": true,
+        "requiresAiReview": false,
+        "requiresMcp": false
+      },
+      "domainGroup": "collaboration",
+      "riskTier": "sensitive",
+      "minimumTier": "starter",
+      "packageAvailability": ["starter", "professional", "enterprise"],
+      "aiCapabilities": ["summarization", "recommendation"]
+    },
+    {
+      "id": "privacy",
+      "displayName": "Privacy",
+      "description": "Privacy reviews, DPIA workflows, retention alignment, and incident-ready legal controls.",
+      "enabled": false,
+      "defaultRoute": "/privacy",
+      "visibility": {
+        "navigation": true,
+        "routes": true,
+        "dashboard": true,
+        "api": false
+      },
+      "roles": ["admin"],
+      "featureFlags": {
+        "lifecycle": "scaffolded",
+        "allowEnvironmentOverride": true,
+        "requiresAudit": true,
+        "requiresAiReview": true,
+        "requiresMcp": false
+      },
+      "domainGroup": "privacy",
+      "riskTier": "privileged",
+      "minimumTier": "enterprise",
+      "packageAvailability": ["enterprise"],
+      "aiCapabilities": ["risk-scoring", "classification", "recommendation"]
+    },
+    {
+      "id": "records-retention",
+      "displayName": "Records & Retention",
+      "description": "Retention schedules, defensible disposition controls, and records governance scaffolding.",
+      "enabled": false,
+      "defaultRoute": "/records-retention",
+      "visibility": {
+        "navigation": true,
+        "routes": true,
+        "dashboard": true,
+        "api": false
+      },
+      "roles": ["admin"],
+      "featureFlags": {
+        "lifecycle": "scaffolded",
+        "allowEnvironmentOverride": true,
+        "requiresAudit": true,
+        "requiresAiReview": false,
+        "requiresMcp": false
+      },
+      "domainGroup": "records-retention",
+      "riskTier": "sensitive",
+      "minimumTier": "professional",
+      "packageAvailability": ["professional", "enterprise"],
+      "aiCapabilities": ["classification", "recommendation"]
+    },
+    {
+      "id": "reporting",
+      "displayName": "Reporting",
+      "description": "Operational reporting, executive dashboards, and package-aware legal platform performance summaries.",
+      "enabled": false,
+      "defaultRoute": "/reporting",
+      "visibility": {
+        "navigation": true,
+        "routes": true,
+        "dashboard": true,
+        "api": false
+      },
+      "roles": ["admin"],
+      "featureFlags": {
+        "lifecycle": "scaffolded",
+        "allowEnvironmentOverride": true,
+        "requiresAudit": true,
+        "requiresAiReview": false,
+        "requiresMcp": false
+      },
+      "domainGroup": "reporting-analytics",
+      "riskTier": "sensitive",
+      "minimumTier": "professional",
+      "packageAvailability": ["professional", "enterprise"],
+      "aiCapabilities": ["summarization", "recommendation"]
+    },
+    {
+      "id": "ediscovery",
+      "displayName": "eDiscovery",
+      "description": "Collection, review, and production workflows for discovery matters; intentionally deferred beyond Section 2A.",
+      "enabled": false,
+      "defaultRoute": "/ediscovery",
+      "visibility": {
+        "navigation": false,
+        "routes": false,
+        "dashboard": false,
+        "api": false
+      },
+      "roles": ["admin"],
+      "featureFlags": {
+        "lifecycle": "scaffolded",
+        "allowEnvironmentOverride": true,
+        "requiresAudit": true,
+        "requiresAiReview": true,
+        "requiresMcp": true
+      },
+      "domainGroup": "ediscovery",
+      "riskTier": "deferred",
+      "minimumTier": "enterprise",
+      "packageAvailability": ["enterprise"],
+      "aiCapabilities": ["semantic-search", "duplicate-detection", "summarization"]
+    }
+  ]
+}

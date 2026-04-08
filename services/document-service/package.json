@@ -1,0 +1,7 @@
+{
+  "name": "@legal-platform/document-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Microservice scaffold for contracts, document management, and eDiscovery"
+}

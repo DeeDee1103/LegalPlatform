@@ -1,0 +1,7 @@
+{
+  "name": "@legal-platform/middleware",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Security baseline helpers for auth, RBAC, and secure headers"
+}

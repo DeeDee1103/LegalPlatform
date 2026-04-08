@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "description": "Phase 2A SaaS pricing and packaging scaffold for the legal platform. Pricing values are illustrative and non-binding until commercial review is complete.",
+  "honestyNote": "This catalog is a configuration scaffold for package-aware planning, entitlement design, and UI preparation. It does not represent an offer, contract, or production billing engine.",
+  "basePlatform": {
+    "displayName": "Legal Platform Core",
+    "description": "Shared shell, administration, authentication baseline, and documentation/validation automation.",
+    "basePriceUsdMonthly": 2499,
+    "includedModules": ["shell", "admin"]
+  },
+  "tiers": [
+    {
+      "tier": "starter",
+      "displayName": "Starter",
+      "description": "Modern intake, matter visibility, document hub, and collaboration for growing legal teams.",
+      "audience": "Smaller legal ops teams modernizing request intake and shared work management.",
+      "basePriceUsdMonthly": 2499,
+      "includedModules": ["shell", "admin", "intake", "matter-management", "document-management", "collaboration"],
+      "status": "available",
+      "futureHooks": ["tenant theming", "guided setup", "usage-based seat expansion"]
+    },
+    {
+      "tier": "professional",
+      "displayName": "Professional",
+      "description": "Adds legal hold, contract lifecycle management, compliance, reporting, and spend controls.",
+      "audience": "In-house legal departments scaling intake into operational workflows and structured oversight.",
+      "basePriceUsdMonthly": 6499,
+      "includedModules": [
+        "shell",
+        "admin",
+        "intake",
+        "matter-management",
+        "document-management",
+        "collaboration",
+        "legal-hold",
+        "contracts",
+        "compliance",
+        "spend-billing",
+        "records-retention",
+        "reporting"
+      ],
+      "status": "available",
+      "futureHooks": ["workflow templates", "AI review checkpoints", "department-level analytics"]
+    },
+    {
+      "tier": "enterprise",
+      "displayName": "Enterprise",
+      "description": "Adds high-privilege modules, advanced governance, and future premium orchestration capabilities.",
+      "audience": "Large enterprises needing privileged workflows, stronger controls, and multi-team operations.",
+      "basePriceUsdMonthly": 12999,
+      "includedModules": [
+        "shell",
+        "admin",
+        "intake",
+        "matter-management",
+        "document-management",
+        "collaboration",
+        "legal-hold",
+        "contracts",
+        "compliance",
+        "investigations",
+        "case-litigation",
+        "spend-billing",
+        "privacy",
+        "records-retention",
+        "reporting",
+        "ediscovery"
+      ],
+      "status": "pilot",
+      "futureHooks": ["outside counsel portals", "privileged investigation workspaces", "deferred eDiscovery activation"]
+    }
+  ],
+  "addOns": [
+    {
+      "id": "intake-automation-pack",
+      "displayName": "Intake Automation Pack",
+      "description": "Adds richer intake routing, SLA nudges, and playbook-driven request automation.",
+      "moduleIds": ["intake", "matter-management"],
+      "availableFor": ["starter", "professional", "enterprise"],
+      "priceUsdMonthly": 750,
+      "status": "planned"
+    },
+    {
+      "id": "governance-pack",
+      "displayName": "Governance Pack",
+      "description": "Adds privacy and records governance capabilities for regulated organizations.",
+      "moduleIds": ["privacy", "records-retention", "compliance"],
+      "availableFor": ["professional", "enterprise"],
+      "priceUsdMonthly": 1500,
+      "status": "planned"
+    },
+    {
+      "id": "investigations-pack",
+      "displayName": "Investigations Pack",
+      "description": "Adds investigations and case workflow scaffolding for high-sensitivity matters.",
+      "moduleIds": ["investigations", "case-litigation"],
+      "availableFor": ["enterprise"],
+      "priceUsdMonthly": 2200,
+      "status": "planned"
+    }
+  ]
+}
