@@ -1,6 +1,6 @@
 # Legal Domain Guides
 
-These guides capture the Phase 2A operating model and the first active Phase 2B legal workspaces the platform is now supporting.
+These guides capture the Phase 2A operating model plus the active Phase 2B-2C legal workspaces the platform is now supporting.
 
 ## Included guides
 - `intake.md`
@@ -16,4 +16,4 @@ These guides capture the Phase 2A operating model and the first active Phase 2B 
 - `collaboration.md`
 - `knowledge-management.md`
 
-> These documents describe the current scaffold and target operating model. `intake` and `matter-management` now have active Phase 2B shell pages; the remaining domains stay planned or scaffolded until separately evidenced.
+> These documents describe the current scaffold and target operating model. `intake` and `matter-management` now have active Phase 2B shell pages, and `legal-hold` now has an active Phase 2C admin-led page; the remaining domains stay planned or scaffolded until separately evidenced.

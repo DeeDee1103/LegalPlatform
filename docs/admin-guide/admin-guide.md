@@ -1,7 +1,7 @@
 # Admin Guide
 
-## Sections A-M plus Phase 2A responsibilities
-Administrators and maintainers should use the module registry, `config/role-permissions.json`, `config/package-catalog.json`, the shell's `/admin` page, the generated docs hub at `docs/README.md`, and the shared CI workflow at `.github/workflows/ci.yml` as the single source of truth for platform enablement visibility, package posture, and baseline auth posture, while treating backend service scaffolds and the gateway's HTTP/security/auth stubs as controlled infrastructure rather than active production APIs.
+## Sections A-M plus Phase 2A-2C responsibilities
+Administrators and maintainers should use the module registry, `config/role-permissions.json`, `config/package-catalog.json`, the shell's `/admin` page, the generated docs hub at `docs/README.md`, and the shared CI workflow at `.github/workflows/ci.yml` as the single source of truth for platform enablement visibility, package posture, auth posture, and the new legal-hold pilot safeguards, while treating backend service scaffolds and the gateway's HTTP/security/auth stubs as controlled infrastructure rather than active production APIs.
 
 ## Module management
 - edit `config/module-registry.json`

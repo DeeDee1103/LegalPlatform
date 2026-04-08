@@ -6,7 +6,7 @@ Outline the validation strategy for the Phase 2 operating-model expansion.
 ## Focus areas
 - package catalog and entitlement metadata
 - tier-aware config helpers
-- active intake and matter-management route/data behavior
+- active intake, matter-management, and legal-hold route/data behavior
 - the bounded `packages/database` scaffold and seeded workspace summaries
 - deferred-module safeguards, especially for `ediscovery`
 - workflow, agent, and documentation presence checks

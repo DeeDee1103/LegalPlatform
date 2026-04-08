@@ -1,14 +1,18 @@
 import type {
   AuditEvent,
+  IntakeRequest,
+  LegalHoldRecord,
+  LegalHoldSummary,
   MatterRecord,
   MatterWorkspaceSummary,
   ServiceHealthSnapshot,
-  ServiceManifest,
-  IntakeRequest
+  ServiceManifest
 } from '../../../packages/contracts/src/index.js';
 import {
+  getLegalHoldSummary as getLegalHoldSummaryFromDatabase,
   getMatterWorkspaceSummary as getMatterWorkspaceSummaryFromDatabase,
   listIntakeRequests,
+  listLegalHoldRecords,
   listMatterRecords
 } from '../../../packages/database/src/index.js';
 import { createServiceRuntimeConfig } from '../../../packages/env/src/index.js';
@@ -56,8 +60,16 @@ export function listIntakeQueue(): IntakeRequest[] {
   return listIntakeRequests();
 }
 
+export function listLegalHoldWorkspaceRecords(): LegalHoldRecord[] {
+  return listLegalHoldRecords();
+}
+
 export function getMatterWorkspaceSummary(): MatterWorkspaceSummary {
   return getMatterWorkspaceSummaryFromDatabase();
+}
+
+export function getLegalHoldSummary(): LegalHoldSummary {
+  return getLegalHoldSummaryFromDatabase();
 }
 
 export function recordMatterServiceAuditEvent(action: string): AuditEvent {

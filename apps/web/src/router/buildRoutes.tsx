@@ -8,6 +8,7 @@ import { getCurrentViewerRole, getRouteModules } from '../lib/moduleRegistry.js'
 import { DashboardPage } from '../pages/DashboardPage.js';
 import { AdminPage } from '../pages/AdminPage.js';
 import { IntakePage } from '../pages/IntakePage.js';
+import { LegalHoldPage } from '../pages/LegalHoldPage.js';
 import { MatterManagementPage } from '../pages/MatterManagementPage.js';
 import { NotFoundPage } from '../pages/NotFoundPage.js';
 import type { ModuleId, UserRole } from '../types/module.js';
@@ -18,7 +19,8 @@ const MODULE_PAGES: Partial<Record<ModuleId, PageComponent>> = {
   shell: DashboardPage,
   admin: AdminPage,
   'matter-management': MatterManagementPage,
-  intake: IntakePage
+  intake: IntakePage,
+  'legal-hold': LegalHoldPage
 };
 
 export function buildRoutes(role: UserRole = getCurrentViewerRole()): RouteObject[] {

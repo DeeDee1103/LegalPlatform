@@ -37,7 +37,7 @@ describe('Sidebar', () => {
     }
   });
 
-  it('does not render disabled modules in navigation', () => {
+  it('keeps non-guest modules hidden for the default guest session', () => {
     render(
       <MemoryRouter>
         <AuthProvider>
@@ -45,7 +45,8 @@ describe('Sidebar', () => {
         </AuthProvider>
       </MemoryRouter>
     );
-    const disabledLabels = [
+    const hiddenForGuest = [
+      'Administration',
       'Matter Management',
       'Intake',
       'Legal Hold',
@@ -56,12 +57,12 @@ describe('Sidebar', () => {
       'eDiscovery',
       'Reporting'
     ];
-    for (const label of disabledLabels) {
+    for (const label of hiddenForGuest) {
       expect(screen.queryByRole('link', { name: label })).not.toBeInTheDocument();
     }
   });
 
-  it('shows the Administration link only for an admin demo session', () => {
+  it('shows the admin-facing Phase 2B-2C links for an admin demo session', () => {
     window.localStorage.setItem('lp-demo-role', 'admin');
 
     render(
@@ -74,5 +75,8 @@ describe('Sidebar', () => {
 
     expect(screen.getByRole('link', { name: 'Platform Shell' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Administration' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Matter Management' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Intake' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Legal Hold' })).toBeInTheDocument();
   });
 });

@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { WorkflowTracker } from '../components/tracker/WorkflowTracker.js';
-import { getDashboardModules, getFeatureFlagSummary, packageCatalog } from '../lib/moduleRegistry.js';
+import { canAccessModule, getDashboardModules, getFeatureFlagSummary } from '../lib/moduleRegistry.js';
 import { intakeQueueItems, matterWorkspaceItems } from '../data/intakeMatterDemo.js';
+import { legalHoldItems } from '../data/legalHoldDemo.js';
+import type { ModuleId } from '../types/module.js';
 import type { WorkflowStep } from '../types/tracker.js';
 
 const DEMO_STEPS: WorkflowStep[] = [
@@ -41,6 +43,39 @@ const DEMO_STEPS: WorkflowStep[] = [
 export function DashboardPage() {
   const flagSummary = getFeatureFlagSummary();
   const dashboardModules = getDashboardModules();
+  const allWorkspaceLinks: Array<{
+    moduleId: ModuleId;
+    route: string;
+    badge: string;
+    title: string;
+    description: string;
+  }> = [
+    {
+      moduleId: 'intake',
+      route: '/intake',
+      badge: 'Phase 2B Workspace',
+      title: 'Legal Intake',
+      description: 'Review the seeded request queue and triage flow.'
+    },
+    {
+      moduleId: 'matter-management',
+      route: '/matter-management',
+      badge: 'Phase 2B Workspace',
+      title: 'Matter Management',
+      description: 'Track owners, priorities, and active matter state.'
+    },
+    {
+      moduleId: 'legal-hold',
+      route: '/legal-hold',
+      badge: 'Phase 2C Workspace',
+      title: 'Legal Hold',
+      description: 'Track preservation notices, acknowledgements, and escalations.'
+    }
+  ];
+  const workspaceLinks = allWorkspaceLinks.filter((workspace) =>
+    canAccessModule(workspace.moduleId, 'routes')
+  );
+
   const cards = [
     {
       label: 'Active Matters',
@@ -58,9 +93,9 @@ export function DashboardPage() {
       note: `${dashboardModules.length} currently visible in the shell dashboard`
     },
     {
-      label: 'Package Tiers',
-      value: String(packageCatalog.tiers.length),
-      note: 'Starter, professional, and enterprise planning coverage'
+      label: 'Active Holds',
+      value: String(legalHoldItems.length),
+      note: 'Preservation notices with acknowledgement tracking and approval checkpoints'
     }
   ];
 
@@ -71,27 +106,22 @@ export function DashboardPage() {
           Dashboard
         </h1>
         <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-          Legal operations overview — Phase 2B intake, matter, and package-aware shell
+          Legal operations overview — Phase 2C intake, matter, legal-hold, and package-aware shell
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Link
-          to="/intake"
-          className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5 shadow-sm transition-colors hover:border-brand-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-        >
-          <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">Phase 2B Workspace</p>
-          <h2 className="mt-1 text-lg font-semibold text-gray-900 dark:text-gray-100">Legal Intake</h2>
-          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Review the seeded request queue and triage flow.</p>
-        </Link>
-        <Link
-          to="/matter-management"
-          className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5 shadow-sm transition-colors hover:border-brand-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
-        >
-          <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">Phase 2B Workspace</p>
-          <h2 className="mt-1 text-lg font-semibold text-gray-900 dark:text-gray-100">Matter Management</h2>
-          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Track owners, priorities, and active matter state.</p>
-        </Link>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {workspaceLinks.map((workspace) => (
+          <Link
+            key={workspace.moduleId}
+            to={workspace.route}
+            className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-5 shadow-sm transition-colors hover:border-brand-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+          >
+            <p className="text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">{workspace.badge}</p>
+            <h2 className="mt-1 text-lg font-semibold text-gray-900 dark:text-gray-100">{workspace.title}</h2>
+            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">{workspace.description}</p>
+          </Link>
+        ))}
       </div>
 
       <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">

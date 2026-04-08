@@ -2,7 +2,7 @@
 
 Production-grade enterprise legal platform foundation built using the **WAT framework** (**W**orkflows, **A**gents, **T**ools).
 
-> **Current status:** Phase 1 / **Sections A-M** are implemented and verified. **Phase 2 / Sections 2A-2B** are now active, adding the legal-domain operating model, package-aware configuration scaffolding, pricing/catalog planning, and the first enabled intake and matter-management workspaces with a bounded database layer. eDiscovery remains explicitly deferred.
+> **Current status:** Phase 1 / **Sections A-M** are implemented and verified. **Phase 2 / Sections 2A-2C** are now active, adding the legal-domain operating model, package-aware configuration scaffolding, pricing/catalog planning, the first enabled intake and matter-management workspaces, and an admin-led legal-hold pilot with a bounded database layer. eDiscovery remains explicitly deferred.
 
 ## Phase 2 status
 
@@ -18,6 +18,12 @@ Production-grade enterprise legal platform foundation built using the **WAT fram
 - enabled `intake` and `matter-management` routes in the shell for the intended roles
 - a shared `packages/database/` scaffold with seeded intake and matter records
 - new Phase 2B pages, route wiring, and validation for the first active legal operations workspace
+
+### Section 2C adds:
+
+- enabled the admin-led `legal-hold` route in the shell for preservation notice tracking and acknowledgement follow-up
+- extended the shared `packages/database/` scaffold with seeded `legal_holds` records and summary helpers
+- added a dedicated Phase 2C workflow, tests, and documentation for auditable legal-hold operations
 
 ## Phase 1 status
 
@@ -160,9 +166,9 @@ Enabled by default:
 - `admin`
 - `matter-management`
 - `intake`
+- `legal-hold`
 
 Scaffolded but disabled by default:
-- `legal-hold`
 - `contracts`
 - `compliance`
 - `investigations`
@@ -204,13 +210,13 @@ Disabled modules still must not appear in navigation, routes, dashboards, or API
 | `npm.cmd run validate:mcp` | Verify the Section J provider abstraction, registry helpers, and MCP interface documentation |
 | `npm.cmd run validate:auth` | Verify the Section H role matrix, session token, auth shell, and audit-store scaffold |
 | `npm.cmd run validate:security` | Verify the auth, RBAC, secure header, and rate limiting scaffold |
-| `npm.cmd run validate:phase2` | Verify the Phase 2A-2B package, workflow, database, agent, and deferred-module scaffold |
+| `npm.cmd run validate:phase2` | Verify the Phase 2A-2C package, workflow, database, legal-hold, agent, and deferred-module scaffold |
 | `npm.cmd run validate:docs` | Verify required docs exist and links resolve |
 | `npm.cmd run validate:docs:automation` | Verify the generated docs hub is current |
 | `npm.cmd run validate:ci-workflow` | Verify the GitHub Actions CI/CD workflow contract |
 | `npm.cmd run validate:shell-e2e` | Verify the shell end-to-end test contract |
 | `npm.cmd run docs:index` | Regenerate the docs hub/index |
-| `npm.cmd run ci` | Run all active quality gates, including the Phase 2A scaffold validator |
+| `npm.cmd run ci` | Run all active quality gates, including the Phase 2A-2C scaffold validator |
 
 ## Conventions
 

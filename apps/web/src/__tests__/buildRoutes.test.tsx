@@ -31,7 +31,6 @@ describe('buildRoutes', () => {
   it('does NOT include routes for disabled modules', () => {
     const routes = buildRoutes('admin');
     const disabledPaths = [
-      '/legal-hold',
       '/contracts',
       '/compliance',
       '/investigations',

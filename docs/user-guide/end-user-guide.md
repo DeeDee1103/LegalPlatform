@@ -1,8 +1,8 @@
 # End-User Guide
 
-## Phase 1 foundation plus Phase 2A-2B legal operations rollout
+## Phase 1 foundation plus Phase 2A-2C legal operations rollout
 
-The legal platform now has a working React frontend shell with verified end-to-end operator journeys, a Phase 2A operating-model scaffold for legal domains and SaaS packaging, and the first active Phase 2B intake and matter-management workspaces. This guide covers what is built, how to navigate it, and what remains planned.
+The legal platform now has a working React frontend shell with verified end-to-end operator journeys, a Phase 2A operating-model scaffold for legal domains and SaaS packaging, the active Phase 2B intake and matter-management workspaces, and the Phase 2C legal-hold pilot. This guide covers what is built, how to navigate it, and what remains planned.
 
 ---
 
@@ -32,6 +32,11 @@ The legal platform now has a working React frontend shell with verified end-to-e
 - Available at `/matter-management` for the intended shell roles
 - Shows seeded matter ownership, priority, and status state
 - Forms the organizing workspace for later legal-hold, contract, compliance, and reporting flows
+
+### Legal Hold
+- Available at `/legal-hold` for the admin-led Phase 2C workflow
+- Shows seeded preservation notices, acknowledgement tracking, and approval checkpoints
+- Keeps the legal-hold posture reviewable without overstating automated preservation enforcement
 
 ### Not Found
 - Any URL that does not correspond to an enabled module route returns a friendly 404 page
@@ -93,7 +98,6 @@ The tracker is fully accessible: it uses `role="progressbar"` with ARIA attribut
 
 The following modules are scaffolded but disabled:
 
-- Legal Hold
 - Contracts
 - Compliance
 - Investigations

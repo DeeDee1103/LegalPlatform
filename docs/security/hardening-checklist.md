@@ -1,6 +1,6 @@
 # Hardening Checklist
 
-## Sections A-M baseline plus Phase 2A operating-model controls
+## Sections A-M baseline plus Phase 2A-2C operating-model controls
 
 - [x] secrets isolated to `.env` only
 - [x] `.env.example` provided without real credentials
@@ -26,8 +26,9 @@
 - [x] package tier and pricing scaffolds are clearly marked as non-binding planning artifacts
 - [x] the module registry now records domain groups, risk tiers, and minimum package tiers for Phase 2 planning
 - [x] deferred domains such as `ediscovery` remain hidden from navigation, routes, dashboards, and API exposure by default
-- [x] `validate:phase2` now checks package, workflow, agent, database, and deferred-module scaffolding drift
+- [x] `validate:phase2` now checks package, workflow, agent, database, legal-hold, and deferred-module scaffolding drift
 - [x] the new `packages/database` layer remains a bounded in-memory scaffold with explicit runtime settings in `.env.example`
+- [x] the Phase 2C legal-hold pilot keeps acknowledgement tracking and approval checkpoints explicit before any later automation work
 - [ ] durable audit logging implementation
 - [ ] external identity provider integration
 - [ ] dependency scanning integration

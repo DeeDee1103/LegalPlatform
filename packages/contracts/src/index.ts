@@ -235,6 +235,26 @@ export interface MatterWorkspaceSummary {
   databaseDriver: 'scaffolded-memory' | 'postgresql';
 }
 
+export type LegalHoldStatus = 'draft' | 'active' | 'released';
+
+export interface LegalHoldRecord {
+  id: string;
+  matterId: string;
+  name: string;
+  owner: string;
+  status: LegalHoldStatus;
+  custodians: number;
+  pendingAcknowledgements: number;
+  approvalRequired: boolean;
+}
+
+export interface LegalHoldSummary {
+  activeHoldCount: number;
+  pendingAcknowledgementCount: number;
+  approvalRequiredCount: number;
+  releasedHoldCount: number;
+}
+
 export interface SessionTokenClaims {
   sub: string;
   role: UserRole;

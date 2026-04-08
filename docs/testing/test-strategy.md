@@ -1,6 +1,6 @@
 # Test Strategy
 
-## Sections A-M plus Phase 2A-2B quality gates
+## Sections A-M plus Phase 2A-2C quality gates
 The current repository foundation, frontend shell, registry, package scaffold, database layer, service scaffolds, gateway HTTP layer, security/auth baseline, AI orchestration skeleton, MCP scaffold, documentation automation, CI/CD workflow validation, shell end-to-end coverage, and validation hardening require the following checks before completion:
 
 1. `npm.cmd run lint`
@@ -26,7 +26,7 @@ The current repository foundation, frontend shell, registry, package scaffold, d
 
 ## Current automated coverage
 - structural foundation tests for directory creation, core docs, and module visibility defaults
-- root behavior tests for gateway health, hidden routes, auth/RBAC enforcement, rate limiting, method mismatch handling, manifests, health snapshots, audit events, Section H session tokens, Section I orchestration traces, Section J MCP provider behavior, Section 2A package/tier helpers, and the new Phase 2B intake/matter database summary scaffold
+- root behavior tests for gateway health, hidden routes, auth/RBAC enforcement, rate limiting, method mismatch handling, manifests, health snapshots, audit events, Section H session tokens, Section I orchestration traces, Section J MCP provider behavior, Section 2A package/tier helpers, the Phase 2B intake/matter database summary scaffold, and the Phase 2C legal-hold summary scaffold
 - frontend component tests for `AppShell`, `Sidebar`, and `WorkflowTracker`
 - route-flow, auth-session, and browser-like shell end-to-end tests for dashboard/admin navigation, disabled-module 404 behavior, guest/admin transitions, and theme persistence
 - feature-flag tests for role-aware access and preview enablement logic

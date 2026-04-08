@@ -1,5 +1,7 @@
 import type {
   IntakeRequest,
+  LegalHoldRecord,
+  LegalHoldSummary,
   MatterRecord,
   MatterWorkspaceSummary
 } from '../../contracts/src/index.js';
@@ -75,6 +77,29 @@ const intakeRequests: IntakeRequest[] = [
   }
 ];
 
+const legalHoldRecords: LegalHoldRecord[] = [
+  {
+    id: 'LH-2026-001',
+    matterId: 'MAT-2026-001',
+    name: 'Vendor renewal preservation notice',
+    owner: 'Alex Morgan',
+    status: 'active',
+    custodians: 14,
+    pendingAcknowledgements: 3,
+    approvalRequired: true
+  },
+  {
+    id: 'LH-2026-002',
+    matterId: 'MAT-2026-003',
+    name: 'Privacy incident evidence preservation',
+    owner: 'Taylor Singh',
+    status: 'active',
+    custodians: 9,
+    pendingAcknowledgements: 1,
+    approvalRequired: false
+  }
+];
+
 export const databaseRuntimeConfig = {
   provider: 'scaffolded-memory' as const,
   connectionString: process.env.DATABASE_URL ?? 'memory://legal-platform-phase2b',
@@ -90,6 +115,10 @@ export function listIntakeRequests(): IntakeRequest[] {
   return intakeRequests.map((request) => ({ ...request }));
 }
 
+export function listLegalHoldRecords(): LegalHoldRecord[] {
+  return legalHoldRecords.map((record) => ({ ...record }));
+}
+
 export function getMatterWorkspaceSummary(): MatterWorkspaceSummary {
   const matters = listMatterRecords();
   const queue = listIntakeRequests();
@@ -103,12 +132,26 @@ export function getMatterWorkspaceSummary(): MatterWorkspaceSummary {
   };
 }
 
+export function getLegalHoldSummary(): LegalHoldSummary {
+  const holds = listLegalHoldRecords();
+
+  return {
+    activeHoldCount: holds.filter((hold) => hold.status === 'active').length,
+    pendingAcknowledgementCount: holds.reduce(
+      (total, hold) => total + hold.pendingAcknowledgements,
+      0
+    ),
+    approvalRequiredCount: holds.filter((hold) => hold.approvalRequired).length,
+    releasedHoldCount: holds.filter((hold) => hold.status === 'released').length
+  };
+}
+
 export function getDatabaseHealthSnapshot(): DatabaseHealthSnapshot {
   return {
     status: 'healthy',
     driver: databaseRuntimeConfig.provider,
     timestamp: new Date().toISOString(),
-    seededTables: ['intake_requests', 'matters'],
-    note: 'Phase 2B uses an auditable in-memory database scaffold so the intake and matter flows can evolve safely before a later production persistence section.'
+    seededTables: ['intake_requests', 'matters', 'legal_holds'],
+    note: 'Phase 2C uses an auditable in-memory database scaffold so the intake, matter, and legal-hold flows can evolve safely before a later production persistence section.'
   };
 }

@@ -47,4 +47,4 @@ run('validate:phase2', ['run', 'validate:phase2'], root);
 run('web:typecheck', ['run', 'typecheck'], `${root}/apps/web`);
 run('web:test', ['run', 'test'], `${root}/apps/web`);
 
-console.log('\nAll active quality gates passed, including the Phase 2A operating-model scaffold.');
+console.log('\nAll active quality gates passed, including the Phase 2A-2C operating-model scaffold.');

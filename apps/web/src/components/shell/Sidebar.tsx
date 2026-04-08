@@ -6,7 +6,8 @@ const MODULE_ICONS: Record<string, string> = {
   shell: '⬡',
   admin: '⚙',
   'matter-management': '📁',
-  intake: '📨'
+  intake: '📨',
+  'legal-hold': '🛡'
 };
 
 export function Sidebar() {
@@ -45,7 +46,7 @@ export function Sidebar() {
       </ul>
       <div className="px-4 py-3 border-t border-gray-200 dark:border-gray-700 space-y-1">
         <p className="text-xs text-gray-400 dark:text-gray-500">
-          Phase 2B · Intake + matter shell
+          Phase 2C · Intake + matter + legal hold
         </p>
         <p className="text-xs text-gray-400 dark:text-gray-500">
           Session role: {role}

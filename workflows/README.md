@@ -15,13 +15,15 @@ These workflows define the standard operating procedures for the legal platform.
 - [`mcp_scaffold.md`](./mcp_scaffold.md)
 - [`ai_orchestration_scaffold.md`](./ai_orchestration_scaffold.md)
 
-## Phase 2A operating-model workflows
+## Phase 2A-2C operating-model workflows
 
 - [`phase2_roadmap.md`](./phase2_roadmap.md)
 - [`phase2_saas_packaging_pricing.md`](./phase2_saas_packaging_pricing.md)
 - [`premium_ui_ux_shell.md`](./premium_ui_ux_shell.md)
 - [`testing_and_validation_phase2.md`](./testing_and_validation_phase2.md)
 - [`documentation_update_phase2.md`](./documentation_update_phase2.md)
+- [`phase2b_intake_matter_management.md`](./phase2b_intake_matter_management.md)
+- [`phase2c_legal_hold_management.md`](./phase2c_legal_hold_management.md)
 - [`intake_and_triage.md`](./intake_and_triage.md)
 - [`matter_lifecycle.md`](./matter_lifecycle.md)
 - [`legal_hold.md`](./legal_hold.md)

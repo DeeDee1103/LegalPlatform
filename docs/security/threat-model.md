@@ -25,6 +25,7 @@ Sections A-M cover the repository foundation, frontend shell, feature-flag regis
 | brute-force or burst traffic against scaffolded APIs | local service instability or noisy audit trails | Section F applies an in-memory rate limiting scaffold and logs blocked attempts |
 | health endpoint over-disclosure | operational metadata leaks before hardening | Section E-J keep `/api/health` bounded to scaffold status, route summaries, and audit metadata only |
 | scaffolded persistence presented as production durability | legal teams trust demo data or temporary storage as durable system-of-record behavior | Phase 2B keeps the database layer explicit, seeded, local, and documented as non-production |
+| legal-hold notices treated as automatic preservation enforcement | teams may over-trust notifications without the required human review and escalation follow-up | Phase 2C keeps legal-hold approval checkpoints, acknowledgement tracking, and audit expectations explicit |
 
 ## Assumptions
 - Sections F-J add the first local auth, RBAC, session, orchestration, and MCP scaffolds, but they are not yet a production identity platform or live external AI/MCP integration.

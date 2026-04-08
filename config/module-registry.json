@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "description": "Phase 2A-2B authoritative module registry for legal domains, SaaS packaging, active intake/matter workspaces, and configuration-driven visibility enforcement",
+  "description": "Phase 2A-2C authoritative module registry for legal domains, SaaS packaging, active intake/matter/legal-hold workspaces, and configuration-driven visibility enforcement",
   "modules": [
     {
       "id": "shell",
@@ -109,8 +109,8 @@
     {
       "id": "legal-hold",
       "displayName": "Legal Hold",
-      "description": "Legal hold issuance, notice acknowledgement, preservation tracking, and custodian orchestration.",
-      "enabled": false,
+      "description": "Preservation notice tracking, custodian acknowledgement visibility, approval checkpoints, and Phase 2C seeded hold orchestration.",
+      "enabled": true,
       "defaultRoute": "/legal-hold",
       "visibility": {
         "navigation": true,
@@ -118,9 +118,9 @@
         "dashboard": true,
         "api": false
       },
-      "roles": ["user", "admin"],
+      "roles": ["admin"],
       "featureFlags": {
-        "lifecycle": "scaffolded",
+        "lifecycle": "pilot",
         "allowEnvironmentOverride": true,
         "requiresAudit": true,
         "requiresAiReview": true,

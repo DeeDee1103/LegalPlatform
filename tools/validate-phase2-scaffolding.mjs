@@ -10,16 +10,20 @@ const requiredFiles = [
   'config/package-catalog.json',
   'tests/phase2-operating-model.test.ts',
   'tests/phase2b-intake-matter.test.ts',
+  'tests/phase2c-legal-hold.test.ts',
   'workflows/phase2_roadmap.md',
   'workflows/phase2_saas_packaging_pricing.md',
   'workflows/premium_ui_ux_shell.md',
   'workflows/testing_and_validation_phase2.md',
   'workflows/documentation_update_phase2.md',
   'workflows/phase2b_intake_matter_management.md',
+  'workflows/phase2c_legal_hold_management.md',
   'agents/pricing-packaging-agent.md',
   'agents/ui-ux-premium-agent.md',
   'agents/database-agent.md',
   'packages/database/src/index.ts',
+  'apps/web/src/pages/LegalHoldPage.tsx',
+  'apps/web/src/data/legalHoldDemo.ts',
   'docs/architecture/domain-map.md',
   'docs/architecture/database-layer.md',
   'docs/security/rbac-matrix.md',
@@ -74,14 +78,15 @@ if (existsSync(registryPath)) {
 
   const intakeModule = registry.modules.find((entry) => entry.id === 'intake');
   const matterModule = registry.modules.find((entry) => entry.id === 'matter-management');
+  const legalHoldModule = registry.modules.find((entry) => entry.id === 'legal-hold');
 
-  if (!intakeModule?.enabled || !matterModule?.enabled) {
-    issues.push('Phase 2B requires the intake and matter-management modules to be enabled in the registry.');
+  if (!intakeModule?.enabled || !matterModule?.enabled || !legalHoldModule?.enabled) {
+    issues.push('Phase 2C requires the intake, matter-management, and legal-hold modules to be enabled in the registry.');
   }
 
   const ediscovery = registry.modules.find((entry) => entry.id === 'ediscovery');
   if (!ediscovery || ediscovery.enabled || ediscovery.visibility.navigation || ediscovery.visibility.routes) {
-    issues.push('eDiscovery must remain deferred and hidden by default through Phase 2B.');
+    issues.push('eDiscovery must remain deferred and hidden by default through Phase 2C.');
   }
 }
 
@@ -112,4 +117,4 @@ if (issues.length > 0) {
   process.exit(1);
 }
 
-console.log('Phase 2A-2B operating-model validation passed: legal domains, SaaS packages, active intake/matter scaffolding, and deferred eDiscovery safeguards are present.');
+console.log('Phase 2A-2C operating-model validation passed: legal domains, SaaS packages, active intake/matter/legal-hold scaffolding, and deferred eDiscovery safeguards are present.');

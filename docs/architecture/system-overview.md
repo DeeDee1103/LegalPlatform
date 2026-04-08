@@ -1,7 +1,7 @@
 # System Overview
 
 ## Current state
-This repository implements the verified **Phase 1 / Sections A-M** baseline and has now entered **Phase 2 / Sections 2A-2B**. The current work extends the platform with legal-domain operating-model scaffolding, package-aware configuration metadata, pricing/catalog planning, a bounded database layer, and the first active intake and matter-management shell experiences while keeping the already-validated shell, gateway, security, orchestration, MCP, docs automation, and CI gates intact.
+This repository implements the verified **Phase 1 / Sections A-M** baseline and has now entered **Phase 2 / Sections 2A-2C**. The current work extends the platform with legal-domain operating-model scaffolding, package-aware configuration metadata, pricing/catalog planning, a bounded database layer, the first active intake and matter-management shell experiences, and an admin-led legal-hold workspace while keeping the already-validated shell, gateway, security, orchestration, MCP, docs automation, and CI gates intact.
 
 ## WAT layers
 
@@ -31,9 +31,9 @@ Enabled now:
 - `admin`
 - `matter-management`
 - `intake`
+- `legal-hold`
 
 Scaffolded but still disabled by feature flag:
-- `legal-hold`
 - `contracts`
 - `compliance`
 - `investigations`
@@ -54,7 +54,7 @@ Each module also declares:
 - `domainGroup`, `riskTier`, `minimumTier`, and `packageAvailability`
 - whether preview overrides are permitted via environment configuration
 
-## Quality posture for Sections A-M plus Phase 2A-2B
+## Quality posture for Sections A-M plus Phase 2A-2C
 The current foundation, frontend shell, feature-flag registry, package scaffolding, database layer, microservice scaffolds, gateway HTTP layer, security/auth baseline, AI orchestration skeleton, MCP scaffold, documentation automation, CI/CD workflow validation, shell end-to-end coverage, and validation hardening expose repeatable local and CI gates for:
 - lint
 - root and web typecheck

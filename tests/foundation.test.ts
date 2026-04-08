@@ -13,17 +13,18 @@ import {
 export function runFoundationAssertions(rootDir: string = process.cwd()): void {
   assert.deepStrictEqual(
     getEnabledModules().map((moduleConfig) => moduleConfig.id),
-    ['shell', 'admin', 'matter-management', 'intake']
+    ['shell', 'admin', 'matter-management', 'intake', 'legal-hold']
   );
   assert.equal(isModuleEnabled('shell'), true);
   assert.equal(isModuleEnabled('admin'), true);
   assert.equal(isModuleEnabled('matter-management'), true);
   assert.equal(isModuleEnabled('intake'), true);
+  assert.equal(isModuleEnabled('legal-hold'), true);
 
   const navigationIds = getNavigationModules().map((moduleConfig) => moduleConfig.id);
   const apiIds = getGatewayExposedModules().map((routeDefinition) => routeDefinition.moduleId);
 
-  assert.deepStrictEqual(navigationIds, ['shell', 'admin', 'matter-management', 'intake']);
+  assert.deepStrictEqual(navigationIds, ['shell', 'admin', 'matter-management', 'intake', 'legal-hold']);
   assert.deepStrictEqual(apiIds, ['admin']);
   assert.equal(getRegisteredServices().length, 6);
   assert.equal(getGatewayHealthSnapshot().status, 'scaffolded');

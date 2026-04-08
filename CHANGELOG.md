@@ -2,6 +2,18 @@
 
 All notable changes to this repository will be documented in this file.
 
+## [0.16.0] - 2026-04-07
+
+### Added — Phase 2 / Section 2C: Legal Hold Management
+
+- added `apps/web/src/pages/LegalHoldPage.tsx`, `apps/web/src/data/legalHoldDemo.ts`, and `tests/phase2c-legal-hold.test.ts` for the first admin-led legal-hold workspace scaffold
+- added `workflows/phase2c_legal_hold_management.md` to document the Section 2C delivery sequence, validation steps, and stop conditions
+- extended the shared database layer with seeded `legal_holds` records and summary helpers for acknowledgement and approval tracking
+
+### Changed
+- enabled `legal-hold` in `config/module-registry.json`, wired it into the shell router/sidebar/dashboard, and aligned the matter-service exports with the new persistence helpers
+- updated the README, legal-domain docs, security/testing references, validation tooling, and changelog to reflect the verified Phase 2A-2C state
+
 ## [0.15.0] - 2026-04-07
 
 ### Added — Phase 2 / Section 2B: Legal Intake & Matter Management

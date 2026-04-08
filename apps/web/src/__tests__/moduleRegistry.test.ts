@@ -22,9 +22,8 @@ describe('moduleRegistry', () => {
     expect(isModuleEnabled('admin')).toBe(true);
   });
 
-  it('non-Phase-2B modules remain disabled by default', () => {
+  it('non-Phase-2C modules remain disabled by default', () => {
     const disabled = [
-      'legal-hold',
       'contracts',
       'compliance',
       'investigations',
@@ -49,14 +48,21 @@ describe('moduleRegistry', () => {
       'shell',
       'admin',
       'matter-management',
-      'intake'
+      'intake',
+      'legal-hold'
     ]);
   });
 
   it('getNavigationModules returns only enabled modules for the preview role', () => {
     const navModules = getNavigationModules({ role: 'admin' });
     expect(navModules.every((moduleConfig) => moduleConfig.visibility.navigation)).toBe(true);
-    expect(navModules.map((moduleConfig) => moduleConfig.id)).toEqual(['shell', 'admin']);
+    expect(navModules.map((moduleConfig) => moduleConfig.id)).toEqual([
+      'shell',
+      'admin',
+      'matter-management',
+      'intake',
+      'legal-hold'
+    ]);
   });
 
   it('applies role-aware access rules for user and admin views', () => {
@@ -81,7 +87,8 @@ describe('moduleRegistry', () => {
       '/',
       '/admin',
       '/matter-management',
-      '/intake'
+      '/intake',
+      '/legal-hold'
     ]);
   });
 
@@ -101,10 +108,10 @@ describe('moduleRegistry', () => {
   it('summarizes feature-flag posture for the admin UI', () => {
     expect(getFeatureFlagSummary()).toMatchObject({
       totalModules: 16,
-      enabledModules: 4,
-      disabledModules: 12,
-      previewableModules: 12,
-      adminOnlyModules: 8,
+      enabledModules: 5,
+      disabledModules: 11,
+      previewableModules: 11,
+      adminOnlyModules: 9,
       auditTrackedModules: 15,
       premiumModules: 10,
       deferredModules: 1

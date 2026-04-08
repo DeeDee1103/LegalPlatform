@@ -11,7 +11,7 @@ const registry = JSON.parse(readFileSync(registryPath, 'utf-8'));
 const enabledIds = registry.modules
   .filter((moduleConfig) => moduleConfig.enabled)
   .map((moduleConfig) => moduleConfig.id);
-assert.deepStrictEqual(enabledIds, ['shell', 'admin']);
+assert.deepStrictEqual(enabledIds, ['shell', 'admin', 'matter-management', 'intake', 'legal-hold']);
 
 const disabledModules = registry.modules.filter((moduleConfig) => !moduleConfig.enabled);
 assert.equal(disabledModules.length > 0, true, 'Expected scaffolded disabled modules to remain present.');
